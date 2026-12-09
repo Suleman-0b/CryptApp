@@ -1,0 +1,23 @@
+[
+    {
+        "id":1,
+        "Name":"Pay",
+        "Amount":"$204.00",
+        "backgroundColor":"#aba8a7",
+         "icon":"contactless-payment"
+    },
+    {
+        "id":2,
+        "Name":"Transfer",
+        "Amount":"$204.00",
+        "backgroundColor":"#aba8a7",
+        "icon":"bank-transfer"
+    },
+    {
+        "id":3,
+        "Name":"Bills",
+        "Amount":"$204.00",
+        "backgroundColor":"#aba8a7",
+        "icon":"cash"
+    }
+]

@@ -1,31 +1,64 @@
-import { StyleSheet } from 'react-native';
-
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+import React, { useState, useEffect } from "react";
+import {
+  ScrollView,
+  StyleSheet,
+  SafeAreaView,
+  ActivityIndicator,
+  View,
+  Text,
+} from "react-native";
+import HomeCard from "../../components/HomeCard";
+import TransactionComp from "../../components/TransactionComp";
+import HistoryTrans from "../../components/HistoryTrans";
 
 export default function TabOneScreen() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 800);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
-    </View>
+    <SafeAreaView style={styles.container} className="flex-1">
+      {loading ? (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator animating={true} size="large" color="black" />
+          <Text className="text-xl mt-3 font-medium">Loading...</Text>
+        </View>
+      ) : (
+        <ScrollView contentInsetAdjustmentBehavior="automatic">
+          <HomeCard
+            card={styles.card}
+            userDent="My Portfolio"
+            userCash="$20,563.02"
+            userInvestment="8.98% in the last 7 days"
+          />
+          <TransactionComp />
+          <HistoryTrans />
+        </ScrollView>
+      )}
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: "#faf5f5",
+  },
+  card: {
+    borderRadius: 30,
+    width: "90%",
+    padding: 30,
+    margin: 20,
+    backgroundColor: "#d6d0d0",
+  },
+  loadingContainer: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#faf5f5",
   },
 });

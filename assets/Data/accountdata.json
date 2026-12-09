@@ -1,0 +1,32 @@
+ [
+  {
+    "id":1,
+    "settingdata":"Profile",
+    "icon": "person",
+    "path":"./Settings/profile",
+    "backgroundColor":"#1a1818"
+  },
+  {
+    "id":2,
+    "settingdata": "Notifications",
+    "icon": "notifications",
+    "path":"./Settings/notification",
+    "backgroundColor":"#1a1818"
+  },
+  {
+    "id":3,
+    "settingdata": "Privacy",
+    "icon": "lock-closed",
+    "path":"./Settings/privacy",
+    "backgroundColor":"#1a1818"
+  },
+  {
+    "id":4,
+    "settingdata": "About",
+    "icon": "information-circle",
+    "path":"./Settings/about",
+    "backgroundColor":"#1a1818"
+  }
+  
+
+]
